@@ -38,7 +38,21 @@ call :CheckDword "18.10.42.10.3" " Turn on behavior monitoring - Enabled" "HKLM\
 call :CheckDword "18.10.42.10.4" "Turn on script scanning - Enabled..." "HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Real-Time Protection" "0x0"
 call :CheckDword "18.10.42.13.2" "Scan Removable Drives - Enabled..." "HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Scan" "0x0"
 call :CheckDword "18.10.42.13.3" "Turn on e-mail scanning - Enabled..." "HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Scan" "0x0"
-call :CheckDword "18.10.42.16" "" "" ""
+call :CheckDword "18.10.42.16" "Configure detection for potentially unwanted applications - Enabled: Block" "HKLM\SOFTWARE\Policies\Microsoft\Windows Defender" "0x1"
+call :CheckDword "18.10.42.17" " Turn off Microsoft Defender AntiVirus - Disabled.." "HKLM\SOFTWARE\Policies\Microsoft\Windows Defender" "0x0"
+call :CheckDword "18.10.42.5.1" "Configure local setting override for reporting to Microsoft MAPS - Disabled" "HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\MAPS" "0x0"
+call :CheckDword "18.10.42.6.3.1" "Prevent users and apps from accessing dangerous websites - Enabled: Block" "HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Windows Defender Exploit Guard\Network Protection" "0x1"
+call :CheckDword "18.10.5.1" " Allow Microsoft accounts to be optional - Enabled" "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System" "0x1"
+call :CheckDword "18.10.50.1" " Prevent the usage of OneDrive for file storage - Enabled" "HKLM\SOFTWARE\Policies\Microsoft\Windows\OneDrive" "0x1"
+call :CheckDword "18.10.56.2.2" " Do Not Allow Passwords to be Saved - Enabled" "HKLM\SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services" "0x1"
+call :CheckDword "18.10.56.3.11.1" "Do Not Delete Temp Folders Upon Exit - Disabled..." "HKLM\SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services" "0x0"
+call :CheckDword "18.10.56.3.11.2" "Do Not Use Temporary Folders Per Session - Disabled" "HKLM\SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services" "0x0"
+call :CheckDword "18.10.56.3.3.2" "Do Not Allow Drive Redirection - Enabled..." "HKLM\SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services" "0x1"
+call :CheckDword "18.10.56.3.9.1 " " Always prompt for password upon connection - Enabled" "HKLM\SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services" "0x1"
+call :CheckDword "18.10.56.3.9.2" " Require secure RPC communication - Enabled..." "HKLM\SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services" "0x1"
+call :CheckDword "18.10.56.3.9.3" "Require use of specific security layer for remote (RDP) connections - Enabled: SSL" "HKLM\SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services" "0x2"
+call :CheckDword "18.10.56.3.9.4" "Require user authentication for remote connections by using Network Level Authentication - Enabled" "HKLM\SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services" "0x1"
+
 
 REM --- Multi-value check: 18.10.75.2.1 Defender SmartScreen ---
 call :CheckSmartScreen

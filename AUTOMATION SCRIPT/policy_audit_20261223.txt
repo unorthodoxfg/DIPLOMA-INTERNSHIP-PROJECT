@@ -1,0 +1,53 @@
+======================================================== 
+Policy Configuration Audit - Wed 12/23/2026 15:04:57.71           
+======================================================== 
+[PASS]    18.10.14.1 Disable Password Reveal Button = 0x1 
+[MISSING] 18.10.14.2 Disable Enumeration of Administrator Accounts - Key/Value not found 
+[MISSING] 18.10.15.4 Do Not Show Feedback Notifications - Key/Value not found 
+[MISSING] 18.10.15.8 Toggle User Control Over Insider Builds - Disabled - Key/Value not found 
+[MISSING] 18.10.25.1.1 Control Event Log Behavior (Application) - Disabled - Key/Value not found 
+[MISSING] 18.10.25.1.2 Application Log Max Size (32768 KB) - Key/Value not found 
+[MISSING] 18.10.25.2.1 Control Event Log Behavior (Security) - Disabled - Key/Value not found 
+[MISSING] 18.10.25.2.2 Security Log Max Size (196608 KB) - Key/Value not found 
+[MISSING] 18.10.25.3.1 Control Event Log Behavior (Setup) - Disabled - Key/Value not found 
+[MISSING] 18.10.25.3.2 Setup Log Max Size (32768 KB) - Key/Value not found 
+[MISSING] 18.10.25.4.1 Control Event Log Behavior (System) - Disabled - Key/Value not found 
+[MISSING] 18.10.25.4.2 System Log Max Size (32768 KB) - Key/Value not found 
+[MISSING] 18.10.28.2 Turn off Data Execution Prevention for Explorer - Disabled - Key/Value not found 
+[MISSING] 18.10.28.3 Turn off heap termination on corruption - Disabled - Key/Value not found 
+[MISSING] 18.10.28.4 Turn off shell protocol protected mode - Disabled - Key/Value not found 
+[MISSING] 18.10.41.1 Block All Consumer Microsoft Account User Authentication - Key/Value not found 
+[MISSING] 18.10.42.10.1 Scan All Downloaded Files and Attachments - Enabled - Key/Value not found 
+[MISSING] 18.10.42.10.2 Turn off real-time protection - Disabled - Key/Value not found 
+[MISSING] 18.10.42.10.3 Turn on behavior monitoring - Enabled - Key/Value not found 
+[MISSING] 18.10.42.10.4 Turn on script scanning - Enabled - Key/Value not found 
+[MISSING] 18.10.42.13.2 Scan Removable Drives - Enabled - Key/Value not found 
+[MISSING] 18.10.42.13.3 Turn on e-mail scanning - Enabled - Key/Value not found 
+[MISSING] 18.10.42.16 Configure detection for potentially unwanted applications - Enabled: Block - Key/Value not found 
+[MISSING] 18.10.42.17 Turn off Microsoft Defender AntiVirus - Disabled - Key/Value not found 
+[MISSING] 18.10.42.5.1 Configure local setting override for reporting to Microsoft MAPS - Disabled - Key/Value not found 
+[MISSING] 18.10.42.6.3.1 Prevent users and apps from accessing dangerous websites - Enabled: Block - Key/Value not found 
+[MISSING] 18.10.5.1 Allow Microsoft accounts to be optional - Enabled - Key/Value not found 
+[MISSING] 18.10.50.1 Prevent the usage of OneDrive for file storage - Enabled - Key/Value not found 
+[MISSING] 18.10.56.2.2 Do Not Allow Passwords to be Saved - Enabled - Key/Value not found 
+[MISSING] 18.10.56.3.11.1 Do Not Delete Temp Folders Upon Exit - Disabled - Key/Value not found 
+[MISSING] 18.10.56.3.11.2 Do Not Use Temporary Folders Per Session - Disabled - Key/Value not found 
+[MISSING] 18.10.56.3.3.2 Do Not Allow Drive Redirection - Enabled - Key/Value not found 
+[PASS]    18.10.56.3.9.1 Always prompt for password upon connection - Enabled = 0x1 
+[MISSING] 18.10.56.3.9.2 Require secure RPC communication - Enabled - Key/Value not found 
+[MISSING] 18.10.56.3.9.3 Require use of specific security layer for remote (RDP) connections - Enabled: SSL - Key/Value not found 
+[MISSING] 18.10.56.3.9.4 Require user authentication for remote connections by using Network Level Authentication - Enabled - Key/Value not found 
+[PASS]    18.10.56.3.9.5 Set client connection encryption level - Enabled: High Level = 0x3 
+[MISSING] 18.10.57.1 Prevent Downloading of Enclosures - Enabled - Key/Value not found 
+[MISSING] 18.10.58.3 Allow Indexing of Encrypted Files - Disabled - Key/Value not found 
+[MISSING] 18.10.7.1 Disallow Autoplay for non-volume devices - Enabled - Key/Value not found 
+[MISSING] 18.10.7.2 Set the default behavior for AutoRun - Enabled: Do not execute any autorun commands - Key/Value not found 
+[MISSING] 18.10.7.3 Turn off Autoplay - Enabled: All drives - Key/Value not found 
+[MISSING] 18.10.79.2 Allow Windows Ink Workspace - Enabled - Key/Value not found 
+[MISSING] 18.10.8.1.1 Configure enhanced anti-spoofing - Enabled - Key/Value not found 
+[MISSING] 18.10.80.1 Allow User Control Over Installs - Disabled - Key/Value not found 
+[MISSING] 18.10.80.2 Always Install With Elevated Privileges - Disabled - Key/Value not found 
+[MISSING] 18.10.88.1.1 Ensure Allow Basic authentication is Disabled - Key/Value not found 
+[MISSING] 18.10.75.2.1 SmartScreen Warn+Block - EnableSmartScreen not set 
+ 
+Summary: 3 PASS | 0 FAIL | 45 MISSING 

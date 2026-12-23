@@ -17,7 +17,7 @@ echo.
 REM --- Single-value DWORD checks (helper subroutine) ---
 call :CheckDword "" "" "" ""
 call :CheckDword "18.10.14.1 Disable Password Reveal Button" "HKLM\SOFTWARE\Policies\Microsoft\Windows\CredUI" "DisablePasswordReveal" "0x1"
-call :CheckDword "18.10.14.2" " Disable Enumeration of Administrator Accounts" "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\CredUI" "0x0"
+call :CheckDword "18.10.14.2 Disable Enumeration of Administrator Accounts" "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\CredUI" "0x0"
 call :CheckDword "18.10.15.4" " Do Not Show Feedback Notifications" "HKLM\SOFTWARE\Policies\Microsoft\Windows\DataCollection" "0x1"
 call :CheckDword "18.10.15.8" "Toggle User Control Over Insider Builds (Disabled" "HKLM\SOFTWARE\Policies\Microsoft\Windows\PreviewBuilds" "0x0"
 call :CheckDword "18.10.25.1.1" "Control Event Log Behavior (Application) - Disabled" "HKLM\SOFTWARE\Policies\Microsoft\Windows\EventLog\Application" "0x0"

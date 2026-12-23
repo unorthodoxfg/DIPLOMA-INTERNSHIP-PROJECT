@@ -1,0 +1,43 @@
+======================================================== 
+Policy Configuration Audit - Wed 12/23/2026 12:45:36.18           
+======================================================== 
+[MISSING]  - Key/Value not found 
+[MISSING] 18.10.14.1 Disable Password Reveal Button - Key/Value not found 
+[MISSING] 18.10.14.2 - Key/Value not found 
+[MISSING] 18.10.15.4 - Key/Value not found 
+[MISSING] 18.10.15.8 - Key/Value not found 
+[MISSING] 18.10.25.1.1 - Key/Value not found 
+[MISSING] 18.10.25.1.2 - Key/Value not found 
+[MISSING] 18.10.25.2.1 - Key/Value not found 
+[MISSING] 18.10.25.2.2 - Key/Value not found 
+[MISSING] 18.10.25.3.1 - Key/Value not found 
+[MISSING] 18.10.25.3.2 - Key/Value not found 
+[MISSING] 18.10.25.4.1 - Key/Value not found 
+[MISSING] 18.10.25.4.2 - Key/Value not found 
+[MISSING] 18.10.28.2 - Key/Value not found 
+[MISSING] 18.10.28.3 - Key/Value not found 
+[MISSING] 18.10.28.4 - Key/Value not found 
+[MISSING] 18.10.41.1 - Key/Value not found 
+[MISSING] 18.10.42.10.1 - Key/Value not found 
+[MISSING] 18.10.42.10.2 - Key/Value not found 
+[MISSING] 18.10.42.10.3 - Key/Value not found 
+[MISSING] 18.10.42.10.4 - Key/Value not found 
+[MISSING] 18.10.42.13.2 - Key/Value not found 
+[MISSING] 18.10.42.13.3 - Key/Value not found 
+[MISSING] 18.10.42.16 - Key/Value not found 
+[MISSING] 18.10.42.17 - Key/Value not found 
+[MISSING] 18.10.42.5.1 - Key/Value not found 
+[MISSING] 18.10.42.6.3.1 - Key/Value not found 
+[MISSING] 18.10.5.1 - Key/Value not found 
+[MISSING] 18.10.50.1 - Key/Value not found 
+[MISSING] 18.10.56.2.2 - Key/Value not found 
+[MISSING] 18.10.56.3.11.1 - Key/Value not found 
+[MISSING] 18.10.56.3.11.2 - Key/Value not found 
+[MISSING] 18.10.56.3.3.2 - Key/Value not found 
+[MISSING] 18.10.56.3.9.1  - Key/Value not found 
+[MISSING] 18.10.56.3.9.2 - Key/Value not found 
+[MISSING] 18.10.56.3.9.3 - Key/Value not found 
+[MISSING] 18.10.56.3.9.4 - Key/Value not found 
+[MISSING] 18.10.75.2.1 SmartScreen Warn+Block - EnableSmartScreen not set 
+ 
+Summary: 0 PASS | 0 FAIL | 38 MISSING 

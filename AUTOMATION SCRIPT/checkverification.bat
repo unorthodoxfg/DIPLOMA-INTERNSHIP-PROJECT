@@ -63,6 +63,18 @@ call :CheckDword "18.10.8.1.1 Configure enhanced anti-spoofing - Enabled" "HKLM\
 call :CheckDword "18.10.80.1 Allow User Control Over Installs - Disabled" "HKLM\SOFTWARE\Policies\Microsoft\Windows\Installer" "EnableUserControl" "0x0"
 call :CheckDword "18.10.80.2 Always Install With Elevated Privileges - Disabled" "HKLM\SOFTWARE\Policies\Microsoft\Windows\Installer" "AlwaysInstallElevated" "0x0"
 call :CheckDword "18.10.88.1.1 Ensure Allow Basic authentication is Disabled" "HKLM\SOFTWARE\Policies\Microsoft\Windows\WinRM\Client" "AllowBasic" "0x0"
+call :CheckDword "18.10.88.1.2 Ensure 'Allow unencrypted traffic' is set to 'Disabled'" "HKLM\SOFTWARE\Policies\Microsoft\Windows\WinRM\Client" "AllowUnencryptedTraffic" "0x0"
+call :CheckDword "18.10.88.1.3 Ensure 'Disallow Digest authentication' is set to 'Enabled'" "HKLM\SOFTWARE\Policies\Microsoft\Windows\WinRM\Client" "DisallowDigest" "0x1"
+call :CheckDword "18.10.88.2.1 Ensure 'Allow Basic authentication' (WinRM Service) is set to 'Disabled'" "HKLM\SOFTWARE\Policies\Microsoft\Windows\WinRM\Service" "AllowBasic" "0x0"
+call :CheckDword "18.10.88.2.3 Ensure 'Allow unencrypted traffic' (WinRM Service) is set to 'Disabled'" "HKLM\SOFTWARE\Policies\Microsoft\Windows\WinRM\Service" "AllowUnencryptedTraffic" "0x0"
+call :CheckDword "18.10.88.2.4 Ensure 'Disallow WinRM from storing RunAs credentials' is set to 'Enabled'" "HKLM\SOFTWARE\Policies\Microsoft\Windows\WinRM\Service" "DisallowRunAs" "0x1"
+call :CheckDword "18.10.91.2.1 Prevent users from modifying settings - Enabled" "HKLM\SOFTWARE\Policies\Microsoft\Windows Defender Security Center\App and Browser protection" "DisableEnhancedNotifications" "0x1"
+call :CheckDword "18.10.92.1.1 No auto-restart with logged on users for scheduled automatic updates installations - Disabled" "HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate" "NoAutoRebootWithLoggedOnUsers" "0x0"
+call :CheckDword "18.10.92.2.1 Configure Automatic Updates - Enabled" "HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU" "ConfigureAutomaticUpdates" "0x0"
+call :CheckDword "18.10.92.2.2 Configure Automatic Updates: Scheduled install day - 0 - Every day" "HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU" "ScheduledInstallDay" "0x0"
+call :CheckDword "18.10.92.4.1 Manage preview builds - Disabled" "HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate" "ManagePreviewBuilds" "0x0"
+call :CheckDword "" "" "" "" 
+
 
 REM --- Multi-value check: 18.10.75.2.1 Defender SmartScreen ---
 call :CheckSmartScreen

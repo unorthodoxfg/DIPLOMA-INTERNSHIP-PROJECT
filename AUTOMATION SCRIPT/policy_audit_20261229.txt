@@ -1,5 +1,5 @@
 ======================================================== 
-Policy Configuration Audit - Tue 12/29/2026 11:28:23.41           
+Policy Configuration Audit - Tue 12/29/2026 11:52:37.92           
 ======================================================== 
 [PASS]    18.10.14.1 Disable Password Reveal Button = 0x1 
 [PASS]    18.10.14.2 Disable Enumeration of Administrator Accounts = 0x0 
@@ -53,7 +53,7 @@ Policy Configuration Audit - Tue 12/29/2026 11:28:23.41
 [PASS]    18.10.88.2.1 Ensure 'Allow Basic authentication' (WinRM Service) is set to 'Disabled' = 0x0 
 [PASS]    18.10.88.2.3 Ensure 'Allow unencrypted traffic' (WinRM Service) is set to 'Disabled' = 0x0 
 [PASS]    18.10.88.2.4 Ensure 'Disallow WinRM from storing RunAs credentials' is set to 'Enabled' = 0x1 
-[MISSING] 18.10.91.2.1 Prevent users from modifying settings - Enabled - Key/Value not found 
+[PASS]    18.10.91.2.1 Prevent users from modifying settings - Enabled = 0x1 
 [PASS]    18.10.92.1.1 No auto-restart with logged on users for scheduled automatic updates installations - Disabled = 0x0 
 [MISSING] 18.10.92.2.1 Configure Automatic Updates - Enabled - Key/Value not found 
 [PASS]    18.10.92.2.2 Configure Automatic Updates: Scheduled install day - 0 - Every day = 0x0 
@@ -62,7 +62,6 @@ Policy Configuration Audit - Tue 12/29/2026 11:28:23.41
 [MISSING] 18.6.11.3 Prohibit use of Internet Connection Sharing on your DNS domain network - Enabled - Key/Value not found 
 [MISSING] 18.6.11.4 Require domain users to elevate when setting a network's location - Enabled - Key/Value not found 
 [MISSING] 18.6.21.1 Minimize the number of simultaneous connections - Enabled: 3 - Key/Value not found 
-[MISSING]  - Key/Value not found 
 [PASS]    18.6.4.2  Turn off multicast name resolution - Enabled = 0x0 
 [MISSING] 18.6.8.1  Ensure 'Enable insecure guest logons' is set to 'Disabled' - Key/Value not found 
 [MISSING] 18.7.10   Point and Print Restrictions - Show warning - Key/Value not found 
@@ -99,4 +98,4 @@ Policy Configuration Audit - Tue 12/29/2026 11:28:23.41
 [PASS]    18.10.13.1 Require pin for pairing - Enabled: Always = 0x2 
 [PASS]    18.10.75.2.1 SmartScreen Warn+Block = 0x1 / Block 
  
-Summary: 69 PASS | 0 FAIL | 28 MISSING 
+Summary: 70 PASS | 0 FAIL | 26 MISSING 

@@ -208,7 +208,7 @@ echo  [18.10.12.2]      Ensure 'Turn off Microsoft consumer experiences' is set 
 echo  [18.10.13.1]      Ensure 'Require pin for pairing' is set to 'Enabled: First Time' OR 'Enabled: Always'
 echo ========================================================
 set CHOICE=
-set /p CHOICE="Select an option (1-4, A, Q) and press Enter: "
+set /p CHOICE="Select a policy ID, [A] Apply All, or [Q] Quit: "
 
 if /i "%CHOICE%"=="18.10.14.1" goto POLICY_18.10.14.1
 if /i "%CHOICE%"=="18.10.14.2" goto POLICY_18.10.14.2
@@ -310,6 +310,8 @@ if /i "%CHOICE%"=="18.1.1.2" goto POLICY_18.1.1.2
 if /i "%CHOICE%"=="18.1.2.2" goto POLICY_18.1.2.2
 if /i "%CHOICE%"=="18.10.12.2" goto POLICY_18.10.12.2
 if /i "%CHOICE%"=="18.10.13.1" goto POLICY_18.10.13.1
+if /i "%CHOICE%"=="A" goto APPLY_ALL
+if /i "%CHOICE%"=="Q" goto END
 
 
 echo.
@@ -1121,6 +1123,329 @@ reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows\Connect" /v "RequirePinForPair
 gpupdate /force
 pause
 goto MENU
+
+:APPLY_ALL
+cls
+echo [+] Applying ALL policies...
+echo.
+
+REM --- Paste / run every reg add command from your :POLICY_* labels here ---
+call :RUN_ALL_REG
+
+echo.
+echo [+] Refreshing Group Policy once...
+gpupdate /force
+pause
+goto MENU
+
+:RUN_ALL_REG
+:RUN_ALL_REG
+echo [1/80] 18.10.14.1 Disable Password Reveal Button
+reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows\CredUI" /v "DisablePasswordReveal" /t REG_DWORD /d 1 /f >nul
+
+echo [2/80] 18.10.14.2 Disable Enumeration of Administrator Accounts
+reg add "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\CredUI" /v "EnumerateAdministrators" /t REG_DWORD /d 0 /f >nul
+
+echo [3/80] 18.10.15.4 Do Not Show Feedback Notifications
+reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows\DataCollection" /v "DoNotShowFeedbackNotifications" /t REG_DWORD /d 1 /f >nul
+
+echo [4/80] 18.10.15.8 Toggle User Control Over Insider Builds
+reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows\PreviewBuilds" /v "AllowBuildPreview" /t REG_DWORD /d 0 /f >nul
+
+echo [5/80] 18.10.25.1.1 Control Event Log Behavior (Application)
+reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows\EventLog\Application" /v "Retention" /t REG_DWORD /d 0 /f >nul
+
+echo [6/80] 18.10.25.1.2 Application Log Max Size
+reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows\EventLog\Application" /v "MaxSize" /t REG_DWORD /d 32768 /f >nul
+
+echo [7/80] 18.10.25.2.1 Control Event Log Behavior (Security)
+reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows\EventLog\Security" /v "Retention" /t REG_DWORD /d 0 /f >nul
+
+echo [8/80] 18.10.25.2.2 Security Log Max Size
+reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows\EventLog\Security" /v "MaxSize" /t REG_DWORD /d 196608 /f >nul
+
+echo [9/80] 18.10.25.3.1 Control Event Log Behavior (Setup)
+reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows\EventLog\Setup" /v "Retention" /t REG_DWORD /d 0 /f >nul
+
+echo [10/80] 18.10.25.3.2 Setup Log Max Size
+reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows\EventLog\Setup" /v "MaxSize" /t REG_DWORD /d 32768 /f >nul
+
+echo [11/80] 18.10.25.4.1 Control Event Log Behavior (System)
+reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows\EventLog\System" /v "Retention" /t REG_DWORD /d 0 /f >nul
+
+echo [12/80] 18.10.25.4.2 System Log Max Size
+reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows\EventLog\System" /v "MaxSize" /t REG_DWORD /d 32768 /f >nul
+
+echo [13/80] 18.10.28.2 Turn off Data Execution Prevention for Explorer
+reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows\Explorer" /v "NoDataExecutionPrevention" /t REG_DWORD /d 0 /f >nul
+
+echo [14/80] 18.10.28.3 Turn off heap termination on corruption
+reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows\Explorer" /v "NoHeapTerminationOnCorruption" /t REG_DWORD /d 0 /f >nul
+
+echo [15/80] 18.10.28.4 Turn off shell protocol protected mode
+reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows\Explorer" /v "NoShellProtocolProtectedMode" /t REG_DWORD /d 0 /f >nul
+
+echo [16/80] 18.10.41.1 Block All Consumer Microsoft Account User Authentication
+reg add "HKLM\SOFTWARE\Policies\Microsoft\MicrosoftAccount" /v "BlockMicrosoftAccounts" /t REG_DWORD /d 3 /f >nul
+
+echo [17/80] 18.10.42.10.1 Scan All Downloaded Files and Attachments
+reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Scan" /v "DisableScanningDownloadedFiles" /t REG_DWORD /d 0 /f >nul
+
+echo [18/80] 18.10.42.10.2 Turn off real-time protection
+reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Real-Time Protection" /v "DisableRealtimeMonitoring" /t REG_DWORD /d 0 /f >nul
+
+echo [19/80] 18.10.42.10.3 Turn on behavior monitoring
+reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Real-Time Protection" /v "DisableBehaviorMonitoring" /t REG_DWORD /d 0 /f >nul
+
+echo [20/80] 18.10.42.10.4 Turn on script scanning
+reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Real-Time Protection" /v "DisableScriptScanning" /t REG_DWORD /d 0 /f >nul
+
+echo [21/80] 18.10.42.13.1 Scan Packed Executables
+reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Scan" /v "DisablePackedExeScanning" /t REG_DWORD /d 0 /f >nul
+
+echo [22/80] 18.10.42.13.2 Scan Removable Drives
+reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Scan" /v "DisableRemovableDriveScanning" /t REG_DWORD /d 0 /f >nul
+
+echo [23/80] 18.10.42.13.3 Turn on e-mail scanning
+reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Scan" /v "DisableEmailScanning" /t REG_DWORD /d 0 /f >nul
+
+echo [24/80] 18.10.42.16 Configure detection for potentially unwanted applications
+reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows Defender" /v "PUAProtection" /t REG_DWORD /d 1 /f >nul
+
+echo [25/80] 18.10.42.17 Turn off Microsoft Defender AntiVirus
+reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows Defender" /v "DisableAntiSpyware" /t REG_DWORD /d 0 /f >nul
+
+echo [26/80] 18.10.42.5.1 Configure local setting override for reporting to Microsoft MAPS
+reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\MAPS" /v "LocalSettingOverrideDefaults" /t REG_DWORD /d 0 /f >nul
+
+echo [27/80] 18.10.42.6.3.1 Prevent users and apps from accessing dangerous websites
+reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Windows Defender Exploit Guard\Network Protection" /v "EnableNetworkProtection" /t REG_DWORD /d 1 /f >nul
+
+echo [28/80] 18.10.5.1 Allow Microsoft accounts to be optional
+reg add "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System" /v "MSAOptional" /t REG_DWORD /d 1 /f >nul
+
+echo [29/80] 18.10.50.1 Prevent the usage of OneDrive for file storage
+reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows\OneDrive" /v "DisableFileSyncNGSC" /t REG_DWORD /d 1 /f >nul
+
+echo [30/80] 18.10.56.2.2 Do Not Allow Passwords to be Saved
+reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services" /v "DisablePasswordSaving" /t REG_DWORD /d 1 /f >nul
+
+echo [31/80] 18.10.56.3.11.1 Do Not Delete Temp Folders Upon Exit
+reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services" /v "fDisableCam" /t REG_DWORD /d 0 /f >nul
+
+echo [32/80] 18.10.56.3.11.2 Do Not Use Temporary Folders Per Session
+reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services" /v "PerSessionTempDir" /t REG_DWORD /d 0 /f >nul
+
+echo [33/80] 18.10.56.3.3.2 Do Not Allow Drive Redirection
+reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services" /v "fDisableCdm" /t REG_DWORD /d 1 /f >nul
+
+echo [34/80] 18.10.56.3.9.1 Always prompt for password upon connection
+reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services" /v "fPromptForPassword" /t REG_DWORD /d 1 /f >nul
+
+echo [35/80] 18.10.56.3.9.2 Require secure RPC communication
+reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services" /v "fEncryptRPCTraffic" /t REG_DWORD /d 1 /f >nul
+
+echo [36/80] 18.10.56.3.9.3 Require use of specific security layer for RDP connections
+reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services" /v "SecurityLayer" /t REG_DWORD /d 2 /f >nul
+
+echo [37/80] 18.10.56.3.9.4 Require user authentication for RDP connections (NLA)
+reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services" /v "UserAuthentication" /t REG_DWORD /d 1 /f >nul
+
+echo [38/80] 18.10.56.3.9.5 Set client connection encryption level
+reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services" /v "MinEncryptionLevel" /t REG_DWORD /d 3 /f >nul
+
+echo [39/80] 18.10.57.1 Prevent Downloading of Enclosures
+reg add "HKLM\SOFTWARE\Policies\Microsoft\Internet Explorer\Feeds" /v "DisableEnclosureDownload" /t REG_DWORD /d 1 /f >nul
+
+echo [40/80] 18.10.58.3 Allow Indexing of Encrypted Files
+reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Search" /v "AllowIndexingEncryptedStoresOrItems" /t REG_DWORD /d 0 /f >nul
+
+echo [41/80] 18.10.7.1 Disallow Autoplay for non-volume devices
+reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows\Explorer" /v "DisallowAutoplayfornonvolumedevices" /t REG_DWORD /d 1 /f >nul
+
+echo [42/80] 18.10.7.2 Set the default behavior for AutoRun
+reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows\Explorer" /v "NoDriveTypeAutoRun" /t REG_DWORD /d 255 /f >nul
+
+echo [43/80] 18.10.7.3 Turn off Autoplay
+reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows\Explorer" /v "NoDriveAutoRun" /t REG_DWORD /d 67108863 /f >nul
+
+echo [44/80] 18.10.75.2.1 Configure Windows Defender SmartScreen
+reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows\System" /v "EnableSmartScreen" /t REG_DWORD /d 1 /f >nul
+reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows\System" /v "ShellSmartScreenLevel" /t REG_SZ /d "Block" /f >nul
+
+echo [45/80] 18.10.79.2 Allow Windows Ink Workspace
+reg add "HKLM\SOFTWARE\Policies\Microsoft\WindowsInkWorkspace" /v "AllowWindowsInkWorkspace" /t REG_DWORD /d 1 /f >nul
+
+echo [46/80] 18.10.8.1.1 Configure enhanced anti-spoofing
+reg add "HKLM\SOFTWARE\Policies\Microsoft\Biometrics\Facial Features" /v "EnhancedAntiSpoofing" /t REG_DWORD /d 1 /f >nul
+
+echo [47/80] 18.10.80.1 Allow User Control Over Installs
+reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows\Installer" /v "EnableUserControl" /t REG_DWORD /d 0 /f >nul
+
+echo [48/80] 18.10.80.2 Always Install With Elevated Privileges
+reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows\Installer" /v "AlwaysInstallElevated" /t REG_DWORD /d 0 /f >nul
+
+echo [49/80] 18.10.88.1.1 WinRM Client: Allow Basic authentication (Disabled)
+reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows\WinRM\Client" /v "AllowBasic" /t REG_DWORD /d 0 /f >nul
+
+echo [50/80] 18.10.88.1.2 WinRM Client: Allow unencrypted traffic (Disabled)
+reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows\WinRM\Client" /v "AllowUnencryptedTraffic" /t REG_DWORD /d 0 /f >nul
+
+echo [51/80] 18.10.88.1.3 WinRM Client: Disallow Digest authentication (Enabled)
+reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows\WinRM\Client" /v "DisallowDigest" /t REG_DWORD /d 1 /f >nul
+
+echo [52/80] 18.10.88.2.1 WinRM Service: Allow Basic authentication (Disabled)
+reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows\WinRM\Service" /v "AllowBasic" /t REG_DWORD /d 0 /f >nul
+
+echo [53/80] 18.10.88.2.3 WinRM Service: Allow unencrypted traffic (Disabled)
+reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows\WinRM\Service" /v "AllowUnencryptedTraffic" /t REG_DWORD /d 0 /f >nul
+
+echo [54/80] 18.10.88.2.4 WinRM Service: Disallow storing RunAs credentials
+reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows\WinRM\Service" /v "DisallowRunAs" /t REG_DWORD /d 1 /f >nul
+
+echo [55/80] 18.10.91.2.1 App and Browser protection: Prevent modifying settings
+reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows Defender Security Center\App and Browser protection" /v "DisallowExploitProtectionOverride" /t REG_DWORD /d 1 /f >nul
+
+echo [56/80] 18.10.92.1.1 No auto-restart with logged on users
+reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate" /v "NoAutoRebootWithLoggedOnUsers" /t REG_DWORD /d 0 /f >nul
+
+echo [57/80] 18.10.92.2.1 Configure Automatic Updates
+reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU" /v "NoAutoUpdate" /t REG_DWORD /d 0 /f >nul
+
+echo [58/80] 18.10.92.2.2 Configure Automatic Updates: Scheduled install day
+reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU" /v "ScheduledInstallDay" /t REG_DWORD /d 0 /f >nul
+
+echo [59/80] 18.10.92.4.1 Manage preview builds
+reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate" /v "ManagePreviewBuilds" /t REG_DWORD /d 0 /f >nul
+
+echo [60/80] 18.10.92.4.2 Select when Preview Builds and Feature Updates are received
+reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate" /v "BranchReadinessLevel" /t REG_DWORD /d 16 /f >nul
+reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate" /v "DeferFeatureUpdates" /t REG_DWORD /d 1 /f >nul
+reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate" /v "DeferFeatureUpdatesPeriodInDays" /t REG_DWORD /d 180 /f >nul
+
+echo [61/80] 18.10.92.4.3 Select when Quality Updates are received
+reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate" /v "DeferQualityUpdates" /t REG_DWORD /d 1 /f >nul
+reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate" /v "DeferQualityUpdatesPeriodInDays" /t REG_DWORD /d 0 /f >nul
+
+echo [62/80] 18.6.11.2 Prohibit Network Bridge on DNS domain network
+reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows\Network Connections" /v "NC_AllowNetBridge_NLA" /t REG_DWORD /d 0 /f >nul
+
+echo [63/80] 18.6.11.3 Prohibit Internet Connection Sharing on DNS domain network
+reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows\Network Connections" /v "NC_AllowSharing_NLA" /t REG_DWORD /d 0 /f >nul
+
+echo [64/80] 18.6.11.4 Require domain users to elevate for network location
+reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows\Network Connections" /v "NC_StdDomainUserSetLocation" /t REG_DWORD /d 1 /f >nul
+
+echo [65/80] 18.6.14.1 Hardened UNC Paths for NETLOGON and SYSVOL
+reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows\NetworkProvider\HardenedPaths" /v "\\*\NETLOGON" /t REG_SZ /d "RequireMutualAuthentication=1, RequireIntegrity=1, RequirePrivacy=1" /f >nul
+reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows\NetworkProvider\HardenedPaths" /v "\\*\SYSVOL" /t REG_SZ /d "RequireMutualAuthentication=1, RequireIntegrity=1, RequirePrivacy=1" /f >nul
+
+echo [66/80] 18.6.21.1 Minimize the number of simultaneous connections
+reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows\Wcmsvc" /v "fMinimizeConnections" /t REG_DWORD /d 3 /f >nul
+
+echo [67/80] 18.6.4.2 Turn off multicast name resolution
+reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows NT\DNSClient" /v "EnableMulticast" /t REG_DWORD /d 0 /f >nul
+
+echo [68/80] 18.6.8.1 Enable insecure guest logons (Disabled)
+reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows\LanmanWorkstation" /v "AllowInsecureGuestAuth" /t REG_DWORD /d 0 /f >nul
+
+echo [69/80] 18.7.10 Point and Print Restrictions - Show warning and elevation prompt
+reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows NT\Printers\PointAndPrint" /v "NoWarningNoElevationOnInstall" /t REG_DWORD /d 0 /f >nul
+
+echo [70/80] 18.7.11 Point and Print Restrictions - Update prompt settings
+reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows NT\Printers\PointAndPrint" /v "UpdatePromptSettings" /t REG_DWORD /d 0 /f >nul
+
+echo [71/80] 18.7.2 Configure Redirection Guard
+reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows NT\Printers" /v "ConfigureRedirectionGuardPolicy" /t REG_DWORD /d 1 /f >nul
+
+echo [72/80] 18.9.13.1 Boot-Start Driver Initialization Policy
+reg add "HKLM\SYSTEM\CurrentControlSet\Policies\EarlyLaunch" /v "DriverInitPolicy" /t REG_DWORD /d 3 /f >nul
+
+echo [73/80] 18.9.20.1.1 Turn off downloading of print drivers over HTTP
+reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows NT\Printers" /v "DisableHTTPPrinting" /t REG_DWORD /d 1 /f >nul
+
+echo [74/80] 18.9.20.1.5 Turn off Internet download for Web publishing wizards
+reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows\WebPublishing" /v "DisablePublishingToWeb" /t REG_DWORD /d 1 /f >nul
+
+echo [75/80] 18.9.24.1 Kernel DMA Protection enumeration policy
+reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows\Kernel DMA Protection" /v "DeviceEnumerationPolicy" /t REG_DWORD /d 0 /f >nul
+
+echo [76/80] 18.9.28.1 Block user from showing account details on sign-in
+reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows\System" /v "BlockUserFromShowingAccountDetailsOnSignin" /t REG_DWORD /d 1 /f >nul
+
+echo [77/80] 18.9.28.2 Do not display network selection UI
+reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows\System" /v "DontDisplayNetworkSelectionUI" /t REG_DWORD /d 1 /f >nul
+
+echo [78/80] 18.9.28.3 Do not enumerate connected users on domain-joined computers
+reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows\System" /v "DontEnumerateConnectedUsers" /t REG_DWORD /d 1 /f >nul
+
+echo [79/80] 18.9.28.4 Enumerate local users on domain-joined computers (Disabled)
+reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows\System" /v "EnumerateLocalUsers" /t REG_DWORD /d 0 /f >nul
+
+echo [80/80] 18.9.28.5 Turn off app notifications on the lock screen
+reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows\System" /v "DisableLockScreenAppNotifications" /t REG_DWORD /d 1 /f >nul
+
+echo [81/88] 18.9.28.6 Turn off picture password sign-in
+reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows\System" /v "BlockPicturePassword" /t REG_DWORD /d 1 /f >nul
+
+echo [82/88] 18.9.28.7 Turn on convenience PIN sign-in (Disabled)
+reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows\System" /v "AllowConvenienceLogon" /t REG_DWORD /d 0 /f >nul
+
+echo [83/88] 18.9.3.1 Include command line in process creation events
+reg add "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System\Audit" /v "ProcessCreationIncludeCmdLine_Enabled" /t REG_DWORD /d 1 /f >nul
+
+echo [84/88] 18.9.33.6.3 Require password on wake (on battery)
+reg add "HKLM\SOFTWARE\Policies\Microsoft\Power\PowerSettings\0e796bdb-100d-47d6-a2d5-f7d2daa51f51" /v "DCSettingIndex" /t REG_DWORD /d 1 /f >nul
+
+echo [85/88] 18.9.33.6.4 Require password on wake (plugged in)
+reg add "HKLM\SOFTWARE\Policies\Microsoft\Power\PowerSettings\0e796bdb-100d-47d6-a2d5-f7d2daa51f51" /v "ACSettingIndex" /t REG_DWORD /d 1 /f >nul
+
+echo [86/88] 18.9.35.1 Configure Offer Remote Assistance (Disabled)
+reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows\RemAssistance\Client" /v "fEnableOfferRemoteAssistance" /t REG_DWORD /d 0 /f >nul
+
+echo [87/88] 18.9.35.2 Configure Solicited Remote Assistance (Disabled)
+reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services" /v "fAllowToGetHelp" /t REG_DWORD /d 0 /f >nul
+
+echo [88/88] 18.9.36.1 Enable RPC Endpoint Mapper Client Authentication
+reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows NT\Rpc" /v "EnableAuthEpResolution" /t REG_DWORD /d 1 /f >nul
+
+echo [89/97] 18.9.4.1 Encryption Oracle Remediation
+reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows\CredSSP\Parameters" /v "AllowEncryptionOracle" /t REG_DWORD /d 0 /f >nul
+
+echo [90/97] 18.9.4.2 Remote host allows delegation of non-exportable credentials
+reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows\CredentialsDelegation" /v "AllowProtectedCreds" /t REG_DWORD /d 1 /f >nul
+
+echo [91/97] 18.9.51.1.1 Enable Windows NTP Client
+reg add "HKLM\SOFTWARE\Policies\Microsoft\W32Time\TimeProviders\NtpClient" /v "Enabled" /t REG_DWORD /d 1 /f >nul
+
+echo [92/97] 18.9.51.1.2 Enable Windows NTP Server (Disabled)
+reg add "HKLM\SOFTWARE\Policies\Microsoft\W32Time\TimeProviders\NtpServer" /v "Enabled" /t REG_DWORD /d 0 /f >nul
+
+echo [93/97] 18.9.7.2 Prevent device metadata retrieval from the Internet
+reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows\Device Metadata" /v "PreventDeviceMetadataFromNetwork" /t REG_DWORD /d 1 /f >nul
+
+echo [94/97] 19.7.8.1 Configure Windows spotlight on lock screen (Disabled)
+reg add "HKCU\Software\Policies\Microsoft\Windows\CloudContent" /v "DisableWindowsSpotlightOnLockScreen" /t REG_DWORD /d 1 /f >nul
+
+echo [95/97] 19.7.8.2 Do not suggest third-party content in Windows spotlight
+reg add "HKCU\Software\Policies\Microsoft\Windows\CloudContent" /v "DisableThirdPartySuggestions" /t REG_DWORD /d 1 /f >nul
+
+echo [96/97] 18.1.1.1 Prevent enabling lock screen camera
+reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows\Personalization" /v "NoLockScreenCamera" /t REG_DWORD /d 1 /f >nul
+
+echo [97/97] 18.1.1.2 Prevent enabling lock screen slide show
+reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows\Personalization" /v "NoLockScreenSlideshow" /t REG_DWORD /d 1 /f >nul
+
+echo [98/100] 18.1.2.2 Allow users to enable online speech recognition services (Disabled)
+reg add "HKLM\SOFTWARE\Policies\Microsoft\InputPersonalization" /v "AllowInputPersonalization" /t REG_DWORD /d 0 /f >nul
+
+echo [99/100] 18.10.12.2 Turn off Microsoft consumer experiences
+reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows\CloudContent" /v "DisableWindowsConsumerFeatures" /t REG_DWORD /d 1 /f >nul
+
+echo [100/100] 18.10.13.1 Require pin for pairing (Always)
+reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows\Connect" /v "RequirePinForPairing" /t REG_DWORD /d 2 /f >nul
+
+exit /b 0
 
 :END
 exit 

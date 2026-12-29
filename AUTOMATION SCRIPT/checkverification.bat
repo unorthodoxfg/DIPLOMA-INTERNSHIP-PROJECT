@@ -77,7 +77,6 @@ call :CheckDword "18.6.11.2 Prohibit installation and configuration of Network B
 call :CheckDword "18.6.11.3 Prohibit use of Internet Connection Sharing on your DNS domain network - Enabled" "HKLM\SOFTWARE\Policies\Microsoft\Windows\Network Connections" "Prohibit use of Internet Connection" "0x0"
 call :CheckDword "18.6.11.4 Require domain users to elevate when setting a network's location - Enabled" "HKLM\SOFTWARE\Policies\Microsoft\Windows\Network Connections" "Rquire domain user" "0x1"
 call :CheckDword "18.6.21.1 Minimize the number of simultaneous connections - Enabled: 3" "HKLM\SOFTWARE\Policies\Microsoft\Windows\Wcmsvc" "MaxConnections" "0x3" 
-call :CheckDword 
 call :CheckDword "18.6.4.2  Turn off multicast name resolution - Enabled" "HKLM\SOFTWARE\Policies\Microsoft\Windows NT\DNSClient" "EnableMulticast" "0x0"
 call :CheckDword "18.6.8.1  Ensure 'Enable insecure guest logons' is set to 'Disabled'" "HKLM\SOFTWARE\Policies\Microsoft\Windows\LanmanWorkstation" "InsecureGuestLogons" "0x0"
 call :CheckDword "18.7.10   Point and Print Restrictions - Show warning" "HKLM\SOFTWARE\Policies\Microsoft\Windows NT\Printers\PointAndPrint" "PointAndPrint_Restrictions" "0x0"

@@ -1,5 +1,5 @@
 ======================================================== 
-Policy Configuration Audit - Tue 12/29/2026 12:42:45.85           
+Policy Configuration Audit - Tue 12/29/2026 12:45:21.80           
 ======================================================== 
 [PASS]    18.10.14.1 Disable Password Reveal Button = 0x1 
 [PASS]    18.10.14.2 Disable Enumeration of Administrator Accounts = 0x0 
@@ -77,7 +77,7 @@ Policy Configuration Audit - Tue 12/29/2026 12:42:45.85
 [PASS]    18.9.28.4 Enumerate local users on domain-joined computers = 0x0 
 [PASS]    18.9.28.5 Turn off app notifications on the lock screen - Enabled = 0x1 
 [PASS]    18.9.28.6 Turn off picture password sign-in - Enabled = 0x1 
-[MISSING] 18.9.28.7 Turn on convenience PIN sign-in - Disabled - Key/Value not found 
+[PASS]    18.9.28.7 Turn on convenience PIN sign-in - Disabled = 0x0 
 [PASS]    18.9.3.1   Include command line in process creation events - Enabled = 0x1 
 [PASS]    18.9.33.6.3 Require a password when a computer wakes (on battery) = 0x1 
 [PASS]    18.9.33.6.4  Require a password when a computer wakes (plugged in) = 0x1 
@@ -98,4 +98,4 @@ Policy Configuration Audit - Tue 12/29/2026 12:42:45.85
 [PASS]    18.10.13.1 Require pin for pairing - Enabled: Always = 0x2 
 [PASS]    18.10.75.2.1 SmartScreen Warn+Block = 0x1 / Block 
  
-Summary: 95 PASS | 0 FAIL | 1 MISSING 
+Summary: 96 PASS | 0 FAIL | 0 MISSING 

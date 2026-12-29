@@ -92,7 +92,7 @@ call :CheckDword "18.9.28.3 Do not enumerate connected users on domain-joined co
 call :CheckDword "18.9.28.4 Enumerate local users on domain-joined computers" "HKLM\SOFTWARE\Policies\Microsoft\Windows\System" "EnumerateLocalUsers" "0x0"
 call :CheckDword "18.9.28.5 Turn off app notifications on the lock screen - Enabled" "HKLM\SOFTWARE\Policies\Microsoft\Windows\System"  "DisableLockScreenAppNotifications" "0x1"
 call :CheckDword "18.9.28.6 Turn off picture password sign-in - Enabled"  "HKLM\SOFTWARE\Policies\Microsoft\Windows\System"  "BlockPicturePassword" "0x1"
-call :CheckDword "18.9.28.7 Turn on convenience PIN sign-in - Disabled" "KLM\SOFTWARE\Policies\Microsoft\Windows\System" "AllowConvenienceLogon" "0x0"
+call :CheckDword "18.9.28.7 Turn on convenience PIN sign-in - Disabled" "HKLM\SOFTWARE\Policies\Microsoft\Windows\System" "AllowConvenienceLogon" "0x0"
 call :CheckDword "18.9.3.1   Include command line in process creation events - Enabled" "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System\Audit"  "ProcessCreationIncludeCmdLine_Enabled" "0x1"
 call :CheckDword "18.9.33.6.3 Require a password when a computer wakes (on battery)" "HKLM\SOFTWARE\Policies\Microsoft\Power\PowerSettings\0e796bdb-100d-47d6-a2d5-f7d2daa51f51" "DCSettingIndex" "0x1"
 call :CheckDword "18.9.33.6.4  Require a password when a computer wakes (plugged in)" "HKLM\SOFTWARE\Policies\Microsoft\Power\PowerSettings\0e796bdb-100d-47d6-a2d5-f7d2daa51f51" "ACSettingIndex" "0x1"

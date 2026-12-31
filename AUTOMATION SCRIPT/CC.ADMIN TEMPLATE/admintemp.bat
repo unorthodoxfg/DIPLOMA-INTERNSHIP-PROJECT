@@ -1139,7 +1139,6 @@ pause
 goto MENU
 
 :RUN_ALL_REG
-:RUN_ALL_REG
 echo [1/80] 18.10.14.1 Disable Password Reveal Button
 reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows\CredUI" /v "DisablePasswordReveal" /t REG_DWORD /d 1 /f >nul
 
